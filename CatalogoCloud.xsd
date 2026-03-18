@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="CatalogoCloud">
+        <xs:complexType>
+            <xs:sequence>
+                
+                <xs:element name="centro_datos" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+
+                            <xs:element name="servidor" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+
+                                        <xs:element name="so">
+                                            <xs:complexType>
+                                                <xs:attribute name="version" type="xs:string" use="required"/>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                        <xs:element name="cpu">
+                                            <xs:complexType>
+                                                <xs:attribute name="arquitectura" type="xs:string" use="required"/>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                        <xs:element name="gpu" minOccurs="0">
+                                            <xs:complexType>
+                                                <xs:attribute name="modelo" type="xs:string"/>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                        <xs:element name="discos">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="disco" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="tipo" type="xs:string"/>
+                                                            <xs:attribute name="capacidad" type="xs:integer" use="required"/>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                        <xs:element name="servicios" minOccurs="0">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="servicio" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element name="puerto" type="xs:integer"/>
+                                                            </xs:sequence>
+                                                            <xs:attribute name="nombre" type="xs:string"/>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                    </xs:sequence>
+
+                                    <xs:attribute name="id" type="xs:string" use="required"/>
+                                    <xs:attribute name="estado" type="xs:string" use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+
+                        </xs:sequence>
+
+                        <xs:attribute name="ubicacion" type="xs:string" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
